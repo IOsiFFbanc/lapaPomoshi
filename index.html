@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Домашние питомцы: забота и поведение</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background-color: #fafaf8;
+            color: #2e3b3b;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* шапка */
+        header {
+            background: linear-gradient(145deg, #5b8c8c 0%, #3b6b6b 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 6px 14px rgba(0, 40, 40, 0.2);
+            border-bottom: 5px solid #e2b87a;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-bottom: 0.25rem;
+            text-shadow: 2px 2px 0 #1e4a4a;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .nav {
+            background-color: #ffffffd9;
+            backdrop-filter: blur(5px);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid #c5d5d5;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 2.5rem;
+            padding: 0.8rem 0;
+            font-weight: 500;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #1e4a4a;
+            font-size: 1.1rem;
+            transition: 0.2s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+
+        .nav a:hover {
+            border-bottom-color: #e2b87a;
+            color: #0e3535;
+        }
+
+        /* карточки разделов */
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 350;
+            margin: 2rem 0 1.5rem 0;
+            color: #1e4a4a;
+            border-left: 10px solid #e2b87a;
+            padding-left: 25px;
+        }
+
+        .intro-card {
+            background: white;
+            border-radius: 32px;
+            padding: 2.2rem;
+            margin: 2rem 0;
+            box-shadow: 0 15px 30px -10px rgba(50, 80, 80, 0.15);
+            border: 1px solid #e2f0f0;
+        }
+
+        .highlight {
+            background: #f4faf0;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            border-left: 6px solid #e2b87a;
+            margin: 2rem 0;
+        }
+
+        .animal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .animal-card {
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 12px 24px -12px #2e4a4a33;
+            transition: transform 0.2s;
+            border: 1px solid #cde0e0;
+        }
+
+        .animal-card:hover {
+            transform: translateY(-6px);
+        }
+
+        /* заглушки изображений — однотонный фон + эмодзи */
+        .animal-img {
+            height: 200px;
+            background-color: #c5d5d5;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: rgba(255,255,255,0.9);
+            text-shadow: 2px 2px 0 #1e4a4a;
+        }
+
+        /* отдельные оттенки для каждого животного */
+        .animal-card:nth-child(1) .animal-img { background-color: #b0c4b0; } /* кошка */
+        .animal-card:nth-child(2) .animal-img { background-color: #ac9e7e; } /* собака */
+        .animal-card:nth-child(3) .animal-img { background-color: #a2b38b; } /* кролик */
+        .animal-card:nth-child(4) .animal-img { background-color: #8b6e4b; } /* ёж */
+
+        .animal-img span {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, #1e4a4ae0);
+            color: white;
+            padding: 20px 20px 10px;
+            font-size: 2rem;
+            font-weight: 400;
+            text-align: left;
+            text-shadow: none;
+        }
+
+        .animal-content {
+            padding: 1.8rem 1.5rem 2rem;
+        }
+
+        .animal-content h3 {
+            font-size: 1.6rem;
+            font-weight: 400;
+            color: #1e4a4a;
+            border-bottom: 2px dashed #e2b87a;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+
+        .badge {
+            background: #e2b87a;
+            color: #1e3d3d;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .btn {
+            background: transparent;
+            border: 2px solid #3b6b6b;
+            color: #3b6b6b;
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 20px;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #3b6b6b;
+            color: white;
+            border-color: #3b6b6b;
+        }
+
+        .table-compare {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px -12px #264d4d33;
+            margin: 30px 0;
+        }
+
+        .table-compare th {
+            background: #3b6b6b;
+            color: white;
+            font-weight: 500;
+            padding: 18px 10px;
+            font-size: 1.2rem;
+        }
+
+        .table-compare td {
+            padding: 16px 12px;
+            border-bottom: 1px solid #cde0e0;
+            vertical-align: top;
+        }
+
+        .table-compare tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-compare tr:hover td {
+            background-color: #f4fbfb;
+        }
+
+        .advice-block {
+            background: #e3f2f0;
+            border-radius: 40px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+            border: 2px solid white;
+        }
+
+        .form-box {
+            background: white;
+            border-radius: 30px;
+            padding: 2.5rem;
+            box-shadow: 0 15px 25px -20px #1e4a4a;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #c5d5d5;
+            border-radius: 60px;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            transition: 0.2s;
+            background-color: white;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: #e2b87a;
+            outline: none;
+            box-shadow: 0 0 0 4px #f7e9d3;
+        }
+
+        textarea {
+            border-radius: 30px;
+            resize: vertical;
+        }
+
+        button[type="submit"] {
+            background: #3b6b6b;
+            color: white;
+            border: none;
+            padding: 16px 42px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 2px solid #3b6b6b;
+        }
+
+        button[type="submit"]:hover {
+            background: #1e4a4a;
+            border-color: #e2b87a;
+        }
+
+        footer {
+            background: #1e3d3d;
+            color: #ccdddd;
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+            border-top: 8px solid #e2b87a;
+        }
+
+        .footer-text {
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px dotted #94b3b3;
+            margin: 2rem 0;
+        }
+
+        /* === КНОПКА ЭКСПЕРТА И ЧАТ === */
+        .expert-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #e2b87a;
+            color: #1e4a4a;
+            border: none;
+            border-radius: 80px;
+            padding: 16px 28px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0, 40, 40, 0.3);
+            cursor: pointer;
+            z-index: 100;
+            border: 3px solid white;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .expert-button:hover {
+            background: #d4a86a;
+            transform: scale(1.03);
+        }
+
+        .chat-popup {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 360px;
+            max-width: calc(100% - 60px);
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 25px 45px -12px #1a3b3b;
+            border: 2px solid #c5d5d5;
+            z-index: 101;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: #3b6b6b;
+            color: white;
+            padding: 18px 22px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header span {
+            font-size: 1.2rem;
+        }
+
+        .close-chat {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .chat-subheader {
+            background: #f4faf0;
+            padding: 12px 22px;
+            font-size: 0.95rem;
+            color: #1e4a4a;
+            border-bottom: 1px dashed #c5d5d5;
+            text-align: center;
+        }
+
+        .chat-messages {
+            height: 250px;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f9fdfd;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .message {
+            background: #e3f2f0;
+            align-self: flex-end;
+            padding: 10px 16px;
+            border-radius: 24px 24px 4px 24px;
+            max-width: 85%;
+            word-wrap: break-word;
+        }
+
+        .chat-input-area {
+            display: flex;
+            border-top: 2px solid #c5d5d5;
+            background: white;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            border: none;
+            border-radius: 0;
+            padding: 18px 16px;
+            margin: 0;
+            font-size: 1rem;
+            background: white;
+        }
+
+        .chat-input-area input:focus {
+            box-shadow: none;
+            border: none;
+            outline: none;
+        }
+
+        .chat-input-area button {
+            background: #e2b87a;
+            border: none;
+            color: #1e4a4a;
+            font-weight: 700;
+            padding: 0 20px;
+            cursor: pointer;
+            border-radius: 0 0 30px 0;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        .chat-input-area button:hover {
+            background: #d4a86a;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🐾 Лапа помощи</h1>
+            <p>понять питомца — заботиться осознанно</p>
+        </div>
+    </header>
+
+    <div class="nav">
+        <div class="container">
+            <ul>
+                <li><a href="#about">О проекте</a></li>
+                <li><a href="cut.html">Кошки</a></li>
+                <li><a href="dog.html">Собаки</a></li>
+                <li><a href="hare.html">Кролики</a></li>
+                <li><a href="hedgehog.html">Ежи</a></li>
+                <li><a href="#help">Задать вопрос</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <main class="container">
+        <!-- краткое введение -->
+        <section class="intro-card" id="about">
+            <h2 style="font-size: 2rem; color: #1e4a4a;">Поведение — ключ к заботе</h2>
+            <p style="font-size: 1.2rem; margin: 20px 0 10px;">Почему одна собака с радостью выполняет команды, а кошка лишь снисходительно на них смотрит? Почему кролик так пугается резких звуков? Ответы на эти вопросы лежат в понимании основ поведения животных — рефлексов и инстинктов, которые формировались миллионы лет. Наш проект помогает владельцам разобраться в природе питомцев, чтобы уход стал действительно гармоничным.</p>
+            <p style="background: #faf0e2; padding: 1rem 2rem; border-radius: 40px; margin-top: 20px;"><strong>Практическая значимость:</strong> понимая врождённые программы, вы сможете избежать стресса у животного, правильно воспитывать и создать комфортную среду именно для вашего любимца.</p>
+        </section>
+
+        <!-- раздел статей (карточки животных) -->
+        <h2 class="section-title" id="articles">📘 Статьи по уходу с учётом поведения</h2>
+        <div class="animal-grid">
+            <!-- кошка -->
+            <div class="animal-card">
+                <div class="animal-img">
+                    <span>😺 Кошка</span>
+                </div>
+                <div class="animal-content">
+                    <div class="badge">хищник · территориальная</div>
+                    <h3>Воспитание без принуждения</h3>
+                    <p>Кошки прекрасно обучаются, но только тому, что считают полезным для себя. Используйте пищевую мотивацию и уважайте личное пространство. Лоток, когтеточка, уютные уголки — залог спокойствия.</p>
+                    <a href="cut.html" class="btn">Читать о кошках</a>
+                </div>
+            </div>
+            <!-- собака -->
+            <div class="animal-card">
+                <div class="animal-img">
+                    <span>🐕 Собака</span>
+                </div>
+                <div class="animal-content">
+                    <div class="badge">социальное животное · стая</div>
+                    <h3>Воспитание через доверие</h3>
+                    <p>Собаки настроены на сотрудничество с человеком. Регулярные прогулки, занятия, четкие правила и поощрение — основа послушания. Помните: для них вы — вожак стаи.</p>
+                    <a href="dog.html" class="btn">Читать о собаках</a>
+                </div>
+            </div>
+            <!-- кролик -->
+            <div class="animal-card">
+                <div class="animal-img">
+                    <span>🐇 Кролик</span>
+                </div>
+                <div class="animal-content">
+                    <div class="badge">жертва · зайцеобразный</div>
+                    <h3>Осторожность и укрытие</h3>
+                    <p>Кролики пугливы, им необходимы домики-убежища. Шум, резкие движения — стресс. Приручайте ласковым голосом и лакомствами. Не ждите послушания как от собаки, зато можете наблюдать трогательные норные инстинкты.</p>
+                    <a href="hare.html" class="btn">Читать о кроликах</a>
+                </div>
+            </div>
+            <!-- ёж -->
+            <div class="animal-card">
+                <div class="animal-img">
+                    <span>🦔 Африканский ёж</span>
+                </div>
+                <div class="animal-content">
+                    <div class="badge">насекомоядный · ночной</div>
+                    <h3>Минимум требований</h3>
+                    <p>Ёж живёт по древним инстинктам. Не ждите от него сложных условных рефлексов. Главное — тёплое место, ночная активность, корм и отсутствие громких звуков. Привыкает к запаху хозяина, но всегда остаётся самостоятельным.</p>
+                    <a href="hedgehog.html" class="btn">Читать о ежах</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Сравнительная таблица из проекта -->
+        <h2 class="section-title" id="compare">🔬 Сравнение рефлексов (по проекту)</h2>
+        <table class="table-compare">
+            <thead><tr><th>Животное (отряд)</th><th>Безусловные (врождённые)</th><th>Условные (приобретённые)</th><th>Обучаемость</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Кошка</strong> (хищные)</td><td>Охота, территориальность, закапывание</td><td>Лоток, звук открываемой банки, просьбы</td><td>Высокая (на своих условиях)</td></tr>
+                <tr><td><strong>Собака</strong> (хищные)</td><td>Охрана, закапывание, виляние хвостом</td><td>Десятки команд, режим дня, кличка</td><td>Очень высокая, социальная</td></tr>
+                <tr><td><strong>Кролик</strong> (зайцеобразные)</td><td>Замирание, рытьё, ночная активность</td><td>Подход на звук корма, реакция на голос</td><td>Умеренная (в рамках базовых нужд)</td></tr>
+                <tr><td><strong>Ёж</strong> (насекомоядные)</td><td>Сворачивание, обнюхивание, строго ночной</td><td>Привыкание к запаху, слабо выражены</td><td>Низкая, поведение жёстко запрограммировано</td></tr>
+            </tbody>
+        </table>
+        <p class="highlight">🧠 Чем древнее отряд и меньше срок одомашнивания, тем сильнее врождённые программы. Собака и кошка — лидеры по гибкости поведения.</p>
+
+        <!-- советы по уходу (из выводов проекта) -->
+        <section class="advice-block" id="advice">
+            <h2 style="font-size: 2rem; color: #1d4a4a;">✨ Практичные советы владельцам</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 30px; margin-top: 30px;">
+                <div style="flex: 1 1 200px; background: white; border-radius: 40px; padding: 1.8rem;">
+                    <span style="font-size: 3rem;">🐕</span>
+                    <h3>Собаке — общение</h3>
+                    <p>Не оставляйте надолго одну. Обеспечьте выгул, игры, тренировки. Она ждёт вашего одобрения.</p>
+                </div>
+                <div style="flex: 1 1 200px; background: white; border-radius: 40px; padding: 1.8rem;">
+                    <span style="font-size: 3rem;">😺</span>
+                    <h3>Кошке — выбор</h3>
+                    <p>Когтеточка, домик, интерактивные игрушки. Не наказывайте — перенаправляйте.</p>
+                </div>
+                <div style="flex: 1 1 200px; background: white; border-radius: 40px; padding: 1.8rem;">
+                    <span style="font-size: 3rem;">🐇</span>
+                    <h3>Кролику — безопасность</h3>
+                    <p>Укромный уголок, тишина, мягкая подстилка. Приручайте терпеливо, без резких движений.</p>
+                </div>
+                <div style="flex: 1 1 200px; background: white; border-radius: 40px; padding: 1.8rem;">
+                    <span style="font-size: 3rem;">🦔</span>
+                    <h3>Ежу — покой</h3>
+                    <p>Ночной образ жизни, минимум шума, тёплое укрытие. Не ждите ручного поведения.</p>
+                </div>
+            </div>
+            <hr>
+            <p style="font-size: 1.2rem; font-weight: 500;">✔ Помните: не стоит требовать от кролика послушания собаки, а от ежа — ласки кошки. Понимание инстинктов = счастливая жизнь рядом.</p>
+        </section>
+
+        <!-- форма "задать вопрос" -->
+        <h2 class="section-title" id="help">💬 Нужна помощь с питомцем?</h2>
+        <div class="form-box">
+            <p style="font-size: 1.3rem; margin-bottom: 25px;">Опишите ситуацию — мы подскажем, как поступить с учётом природы вашего любимца. (Это демо-форма, в реальном проекте сообщение отправится куратору)</p>
+            <form action="#" method="post">
+                <input type="text" placeholder="Ваше имя" required>
+                <input type="email" placeholder="Эл. почта для ответа" required>
+                <select style="width:100%; padding:16px 20px; border-radius:60px; border:2px solid #c5d5d5; margin-bottom:20px; font-size:1rem;">
+                    <option>Кошка</option>
+                    <option>Собака</option>
+                    <option>Кролик</option>
+                    <option>Ёж</option>
+                    <option>Другое животное</option>
+                </select>
+                <textarea rows="4" placeholder="Опишите поведение или проблему..."></textarea>
+                <button type="submit">Получить совет</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- КНОПКА ЭКСПЕРТА И ЧАТ -->
+    <button class="expert-button" id="expertButton">👩‍⚕️ Связаться с экспертом</button>
+
+    <div class="chat-popup" id="chatPopup">
+        <div class="chat-header">
+            <span>Чат с экспертом</span>
+            <button class="close-chat" id="closeChat">&times;</button>
+        </div>
+        <div class="chat-subheader">Вам ответит первый свободный администратор</div>
+        <div class="chat-messages" id="chatMessages">
+            <!-- сюда будут добавляться сообщения -->
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Напишите вопрос...">
+            <button id="sendChat">Отправить</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-text">
+            <p>📚 Проектная работа Александра Глызина, 9В класс, лицей №2 им. Б.Н. Богачева, Рыбинск</p>
+            <p>Тьютор: С.М. Шмакова · 2025</p>
+            <p>⭐ На основе личных наблюдений и сравнительного анализа рефлексов млекопитающих</p>
+            <p style="margin-top: 20px; font-size:0.9rem;">*сайт создан в качестве продукта итогового проекта*</p>
+        </div>
+    </footer>
+
+    <script>
+        // Простой скрипт для управления чатом (демо, сообщения никуда не отправляются)
+        (function() {
+            const expertBtn = document.getElementById('expertButton');
+            const chatPopup = document.getElementById('chatPopup');
+            const closeChat = document.getElementById('closeChat');
+            const sendBtn = document.getElementById('sendChat');
+            const chatInput = document.getElementById('chatInput');
+            const chatMessages = document.getElementById('chatMessages');
+
+            // Открыть чат
+            expertBtn.addEventListener('click', function() {
+                chatPopup.style.display = 'flex';
+            });
+
+            // Закрыть чат
+            closeChat.addEventListener('click', function() {
+                chatPopup.style.display = 'none';
+            });
+
+            // Отправка сообщения (демо: добавляем в окно, никуда не отправляем)
+            function addMessage(text) {
+                if (!text.trim()) return;
+                const msgDiv = document.createElement('div');
+                msgDiv.classList.add('message');
+                msgDiv.textContent = text;
+                chatMessages.appendChild(msgDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight; // автоскролл
+                chatInput.value = '';
+            }
+
+            sendBtn.addEventListener('click', function() {
+                addMessage(chatInput.value);
+            });
+
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addMessage(chatInput.value);
+                }
+            });
+        })();
+
+        // предотвращаем отправку основной формы "Получить совет"
+        (function() {
+            const adviceForm = document.querySelector('.form-box form');
+            if (adviceForm) {
+                adviceForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Демо-режим: ваше сообщение не отправлено, но в реальном проекте здесь будет консультация.');
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

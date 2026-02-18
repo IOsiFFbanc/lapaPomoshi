@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Всё о собаках — поведение, рефлексы, уход | Лапа помощи</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background-color: #fafaf8;
+            color: #2e3b3b;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* шапка */
+        header {
+            background: linear-gradient(145deg, #5b8c8c 0%, #3b6b6b 100%);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 6px 14px rgba(0, 40, 40, 0.2);
+            border-bottom: 5px solid #e2b87a;
+        }
+
+        header h1 {
+            font-size: 2.4rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-bottom: 0.25rem;
+            text-shadow: 2px 2px 0 #1e4a4a;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .nav {
+            background-color: #ffffffd9;
+            backdrop-filter: blur(5px);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid #c5d5d5;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 2rem;
+            padding: 0.8rem 0;
+            font-weight: 500;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #1e4a4a;
+            font-size: 1.1rem;
+            transition: 0.2s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+
+        .nav a:hover {
+            border-bottom-color: #e2b87a;
+            color: #0e3535;
+        }
+
+        /* статья */
+        .article-header {
+            margin: 2rem 0 1rem;
+        }
+
+        .article-header h2 {
+            font-size: 2.5rem;
+            font-weight: 350;
+            color: #1e4a4a;
+            border-left: 10px solid #e2b87a;
+            padding-left: 25px;
+        }
+
+        .intro {
+            background: #eaf5f2;
+            border-radius: 40px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        /* красивое оформление фото */
+        .dog-photo {
+            margin: 2.5rem 0;
+            text-align: center;
+        }
+
+        .dog-photo img {
+            max-width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 20px 30px -12px #2e4a4a;
+            border: 4px solid white;
+        }
+
+        .photo-caption {
+            margin-top: 0.8rem;
+            font-style: italic;
+            color: #1e4a4a;
+            opacity: 0.8;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 40px;
+            padding: 2rem;
+            margin: 2.5rem 0;
+            box-shadow: 0 15px 30px -10px #2e4a4a33;
+            border: 1px solid #cde0e0;
+        }
+
+        .section-card h3 {
+            font-size: 2rem;
+            font-weight: 400;
+            color: #1e4a4a;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px dashed #e2b87a;
+            padding-bottom: 0.5rem;
+        }
+
+        .bullet-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .bullet-list li {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .bullet-list li::before {
+            content: "🐾";
+            position: absolute;
+            left: 0;
+            color: #e2b87a;
+            font-size: 1.3rem;
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .fact-item {
+            background: #f4faf0;
+            border-radius: 30px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 2px solid white;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 2rem 0 1rem;
+            background: #e2b87a;
+            color: #1e4a4a;
+            padding: 12px 28px;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .back-link:hover {
+            background: #d4a86a;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background: #1e3d3d;
+            color: #ccdddd;
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+            border-top: 8px solid #e2b87a;
+        }
+
+        .footer-text {
+            font-size: 1rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🐾 Лапа помощи</h1>
+            <p>понять питомца — заботиться осознанно</p>
+        </div>
+    </header>
+
+    <div class="nav">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="cut.html">Кошки</a></li>
+                <li><a href="hare.html">Кролики</a></li>
+                <li><a href="hedgehog.html">Ежи</a></li>
+                <li><a href="index.html#help">Задать вопрос</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="article-header">
+            <h2>🐕 Всё о собаках: социальные охотники рядом с нами</h2>
+        </div>
+
+        <!-- Введение -->
+        <div class="intro">
+            <p style="font-size: 1.3rem;">Собаки живут рядом с человеком дольше других домашних животных — более 15 000 лет. За это время они научились понимать нас лучше, чем кто-либо. Но их поведение по‑прежнему опирается на древние инстинкты стайных хищников. В этой статье разберём, как работают рефлексы собак, и дадим советы по уходу, основанные на их природе.</p>
+        </div>
+
+        <!-- ФОТО 1: 3.jpg -->
+        <div class="dog-photo">
+            <img src="3.jpg" alt="Собака" border="0">
+            <div class="photo-caption">🐕 Преданный взгляд друга</div>
+        </div>
+
+        <!-- Раздел: Особенности отряда хищных и социальность -->
+        <section class="section-card">
+            <h3>🐺 Особенности отряда хищных: стая и иерархия</h3>
+            <p>Собаки — социальные хищники. В природе их предки жили стаями с чёткой иерархией. Именно поэтому собаки так легко встраиваются в человеческую семью: они видят в нас «вожаков» и сородичей. Потребность в общении, совместных действиях и защите территории заложена в генах.</p>
+            <div class="facts-grid">
+                <div class="fact-item">👥 <strong>Стайность</strong><br>не выносят одиночества, тоскуют</div>
+                <div class="fact-item">🗣️ <strong>Коммуникация</strong><br>лай, вой, позы, виляние хвостом</div>
+                <div class="fact-item">🛡️ <strong>Охрана</strong><br>инстинкт защищать территорию и семью</div>
+            </div>
+        </section>
+
+        <!-- ФОТО 2: 4.jpg -->
+        <div class="dog-photo">
+            <img src="4.jpg" alt="Собака на прогулке" border="0">
+            <div class="photo-caption">🌳 Прогулка — важная часть жизни</div>
+        </div>
+
+        <!-- Безусловные рефлексы собак -->
+        <section class="section-card">
+            <h3>🧬 Безусловные (врождённые) рефлексы</h3>
+            <ul class="bullet-list">
+                <li><strong>Ориентировочный рефлекс:</strong> любая собака настораживается при резком звуке или новом объекте — это помогает выживать.</li>
+                <li><strong>Охранный рефлекс:</strong> лай на незнакомцев, защита территории. Сильнее выражен у сторожевых пород, но есть у всех.</li>
+                <li><strong>Закапывание "запасов":</strong> инстинкт прятать еду про запас (закапывать кости, игрушки).</li>
+                <li><strong>Рефлекс преследования:</strong> собаки бросаются за убегающим объектом (бегун, велосипед, кошка) — это древний охотничий инстинкт.</li>
+                <li><strong>Материнский инстинкт:</strong> забота о щенках, даже у нерожавших сук может проявиться "псевдощенность".</li>
+                <li><strong>Вибриссы:</strong> усы помогают ориентироваться в темноте и оценивать предметы.</li>
+            </ul>
+        </section>
+
+        <!-- ФОТО 3: 5.jpg -->
+        <div class="dog-photo">
+            <img src="5.jpg" alt="Собака играет" border="0">
+            <div class="photo-caption">🎾 Игра — реализация охотничьих инстинктов</div>
+        </div>
+
+        <!-- Условные рефлексы и обучаемость -->
+        <section class="section-card">
+            <h3>🧠 Условные рефлексы — способность к обучению</h3>
+            <p>Собаки — чемпионы среди домашних животных по выработке условных рефлексов. Они легко связывают свои действия с последствиями и отлично понимают человеческие сигналы.</p>
+            <ul class="bullet-list">
+                <li><strong>Команды («сидеть», «лежать», «ко мне»):</strong> формируются через поощрение (лакомство, похвала).</li>
+                <li><strong>Реакция на кличку:</strong> собака понимает, что зовут именно её.</li>
+                <li><strong>Привыкание к режиму:</strong> собаки точно знают время прогулки и кормления.</li>
+                <li><strong>Сигналы-предвестники:</strong> звонок поводка вызывает радость, потому что ассоциируется с прогулкой.</li>
+                <li><strong>Понимание интонаций и слов:</strong> некоторые собаки знают до сотни слов.</li>
+            </ul>
+            <p style="margin-top: 1.5rem;">🔑 <em>Важно:</em> условные рефлексы угасают без подкрепления. Поэтому навыки нужно периодически повторять.</p>
+        </section>
+
+        <!-- ФОТО 4: 6.jpg -->
+        <div class="dog-photo">
+            <img src="6.jpg" alt="Собака выполняет команду" border="0">
+            <div class="photo-caption">🧠 Послушание — результат доверия</div>
+        </div>
+
+        <!-- Советы по содержанию с учётом инстинктов -->
+        <section class="section-card">
+            <h3>🏡 Как создать идеальные условия для собаки</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                <div style="flex: 1 1 250px; background: #e3f2f0; border-radius: 30px; padding: 1.5rem;">
+                    <span style="font-size: 2rem;">🚶</span>
+                    <h4>Выгул и активность</h4>
+                    <p>Собаке нужно не просто "сходить в туалет", а реализовать исследовательский инстинкт. Минимум 2 прогулки в день, активные игры.</p>
+                </div>
+                <div style="flex: 1 1 250px; background: #e3f2f0; border-radius: 30px; padding: 1.5rem;">
+                    <span style="font-size: 2rem;">🎾</span>
+                    <h4>Игрушки и занятия</h4>
+                    <p>Имитация охоты: апорт, перетяжки, поисковые игры (прячьте лакомства). Интеллектуальные игрушки для развития.</p>
+                </div>
+                <div style="flex: 1 1 250px; background: #e3f2f0; border-radius: 30px; padding: 1.5rem;">
+                    <span style="font-size: 2rem;">🛏️</span>
+                    <h4>Место и иерархия</h4>
+                    <p>У собаки должно быть своё место (лежанка, клетка-домик). Чёткие правила и спокойная уверенность хозяина как вожака.</p>
+                </div>
+                <div style="flex: 1 1 250px; background: #e3f2f0; border-radius: 30px; padding: 1.5rem;">
+                    <span style="font-size: 2rem;">🍖</span>
+                    <h4>Кормление</h4>
+                    <p>Режим и место. Не кормите со стола — это разрушает дисциплину. Можно использовать кормушки-головоломки.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ФОТО 5: 7.jpg -->
+        <div class="dog-photo">
+            <img src="7.jpg" alt="Собака отдыхает" border="0">
+            <div class="photo-caption">😴 Здоровый сон и покой — залог здоровья</div>
+        </div>
+
+        <!-- Стресс и социализация -->
+        <section class="section-card" style="background: #fff7e8;">
+            <h3>⚠️ Стресс у собак: важность социализации</h3>
+            <p>Собаки остро реагируют на одиночество, конфликты в семье, резкие изменения. Признаки стресса: навязчивое вылизывание, порча вещей, скуление, агрессия. Лучшая профилактика — ранняя социализация (знакомство с миром, людьми, другими собаками) и достаточная физическая нагрузка. Не забывайте про умственную стимуляцию: собаке нужно учиться и решать задачи.</p>
+        </section>
+
+        <!-- Ссылка назад на главную -->
+        <a href="index.html" class="back-link">← Вернуться на главную</a>
+
+    </main>
+
+    <footer>
+        <div class="container footer-text">
+            <p>📚 Проектная работа Александра Глызина, 9В класс, лицей №2 им. Б.Н. Богачева, Рыбинск</p>
+            <p>Тьютор: С.М. Шмакова · 2025</p>
+            <p>⭐ Статья о собаках создана на основе исследовательского проекта</p>
+        </div>
+    </footer>
+</body>
+</html>
